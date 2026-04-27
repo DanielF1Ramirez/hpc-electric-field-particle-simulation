@@ -145,6 +145,8 @@ Performance comparisons are always based on the same numerical kernel. The workf
 - Visualization script produces SVG and markdown summaries.
 - README, docs, CI, and contribution guidelines stay aligned with the implementation.
 
+Use [docs/release_checklist.md](docs/release_checklist.md) before publishing and [docs/verification.md](docs/verification.md) when validating a clean environment.
+
 ## Limitations
 
 - The electric field is uniform and constant in time.
