@@ -125,6 +125,12 @@ The test suite covers:
 - benchmark file generation,
 - visualization script execution when Python is available to CMake.
 
+For a full release-oriented verification pass, run:
+
+```bash
+bash scripts/validate_release.sh
+```
+
 ## Performance Measurement Strategy
 
 The repository records:
