@@ -58,6 +58,8 @@ cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
+On Windows with the default CMake generator, the executable may be `build/Release/particle_sim.exe` instead of `build/particle_sim`.
+
 ## Run a Single Scenario
 
 ```bash
@@ -79,6 +81,12 @@ Generated files:
 
 - `benchmarks.csv`: one row per benchmark repetition and scenario.
 - `benchmark_summary.txt`: aggregate timing summary.
+
+Recommended interpretation:
+
+- compare `avg_compute_step_seconds` first,
+- compare total wall time second,
+- keep the build type fixed when comparing revisions.
 
 ## Generate Lightweight Figures
 
