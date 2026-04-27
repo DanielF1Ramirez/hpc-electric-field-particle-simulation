@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build
+        run: cmake --build build --config Release
+
+      - name: Test
+        run: ctest --test-dir build --output-on-failure -C Release
+
+      - name: Run benchmark suite
+        run: ./build/particle_sim --benchmark --benchmark-repeats 3 --output-dir results/benchmarks
+
+      - name: Generate figures and timing report
+        run: python3 scripts/visualize.py --input-dir build/test-output/small --benchmark-csv results/benchmarks/benchmarks.csv --output-dir results/generated
+
+      - name: Upload lightweight artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulation-results
+          path: |
+            results/benchmarks/benchmarks.csv
+            results/benchmarks/benchmark_summary.txt
+            results/generated/trajectory.svg
+            results/generated/timing_summary.md

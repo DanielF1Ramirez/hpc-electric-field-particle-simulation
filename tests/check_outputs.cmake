@@ -1,0 +1,51 @@
+if(NOT DEFINED DIR)
+    message(FATAL_ERROR "DIR must be defined")
+endif()
+
+if(DEFINED MODE AND MODE STREQUAL "benchmark")
+    set(BENCHMARK_FILE "${DIR}/benchmarks.csv")
+    set(SUMMARY_FILE "${DIR}/benchmark_summary.txt")
+
+    if(NOT EXISTS "${BENCHMARK_FILE}")
+        message(FATAL_ERROR "Missing benchmark file: ${BENCHMARK_FILE}")
+    endif()
+
+    if(NOT EXISTS "${SUMMARY_FILE}")
+        message(FATAL_ERROR "Missing benchmark summary: ${SUMMARY_FILE}")
+    endif()
+
+    file(STRINGS "${BENCHMARK_FILE}" BENCHMARK_LINES)
+    list(LENGTH BENCHMARK_LINES BENCHMARK_LINE_COUNT)
+    if(BENCHMARK_LINE_COUNT LESS 4)
+        message(FATAL_ERROR "Benchmark file should contain at least one header row and three scenario rows")
+    endif()
+
+    file(READ "${SUMMARY_FILE}" SUMMARY_CONTENT)
+    string(FIND "${SUMMARY_CONTENT}" "Scenario: small" SUMMARY_INDEX)
+    if(SUMMARY_INDEX EQUAL -1)
+        message(FATAL_ERROR "Benchmark summary does not mention the small scenario")
+    endif()
+else()
+    set(TRAJECTORY_FILE "${DIR}/trajectory.csv")
+    set(METRICS_FILE "${DIR}/metrics.csv")
+
+    if(NOT EXISTS "${TRAJECTORY_FILE}")
+        message(FATAL_ERROR "Missing trajectory file: ${TRAJECTORY_FILE}")
+    endif()
+
+    if(NOT EXISTS "${METRICS_FILE}")
+        message(FATAL_ERROR "Missing metrics file: ${METRICS_FILE}")
+    endif()
+
+    file(READ "${TRAJECTORY_FILE}" TRAJECTORY_CONTENT)
+    string(FIND "${TRAJECTORY_CONTENT}" "time,x,y,vx,vy" TRAJECTORY_HEADER_INDEX)
+    if(TRAJECTORY_HEADER_INDEX EQUAL -1)
+        message(FATAL_ERROR "Trajectory header not found")
+    endif()
+
+    file(READ "${METRICS_FILE}" METRICS_CONTENT)
+    string(FIND "${METRICS_CONTENT}" "compute_wall_seconds" METRICS_HEADER_INDEX)
+    if(METRICS_HEADER_INDEX EQUAL -1)
+        message(FATAL_ERROR "Metrics header not found")
+    endif()
+endif()
